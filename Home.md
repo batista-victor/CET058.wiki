@@ -32,3 +32,107 @@ Nome das variáveis devem começar com uma letra e conter apenas letras e dígit
 `      PARA cont DE 1 ATE num FACA`
           `fatorial := fatorial * contador`
       `FIMPARA`
+
+
+# Bison
+
+```
+%union 
+{
+    int number;
+    char simbolo[50];
+    struct No* no;
+}
+```
+
+Declara a coleção de tipos de dados que os valores semânticos podem ter. Ao usar %union para especificar vários tipos de valor, você deve declarar o tipo de valor de cada símbolo não terminal para o qual os valores são usados.
+
+```
+%token INTEIRO
+%token FLOAT
+%token STRING
+%token IDENTIFICADOR
+...
+```
+
+Declare um símbolo de terminal (nome do tipo de token) sem precedência ou associatividade especificada.
+
+
+````
+%type<no> calc
+%type<no> termo
+%type<simbolo> MUL
+%type<simbolo> DIV
+%type<simbolo> SUB
+%type<simbolo> ADD
+...
+````
+
+Declare o tipo de valores semânticos para um símbolo não terminal entre <>.
+
+## Gramática
+
+Uma regra gramatical de Bison possui a seguinte forma geral:
+````
+resultado: componente
+````
+Onde resultado é o símbolo não terminal que esta regra descreve e os componentes são vários símbolos terminais e não terminais que são reunidos por esta regra.
+
+A regra abaixo constrói uma exp composta por um fator ou uma exp menor conectada com um fator por um token de adição. Nessa produção, $1 e $3 se referem aos valores semânticos dos dois grupos de componentes, que são o primeiro e o terceiro símbolos no lado direito da regra (filhos). A soma (nó criado) é armazenada em $$ para que se torne o valor semântico da expressão de adição reconhecida pela regra. 
+
+````
+exp: fator                
+    | exp ADD fator {
+        No** filhos = allocar_filhos(3);
+        filhos[0] = $1;
+        filhos[1] = novo_no("+", NULL, 0);
+        filhos[2] = $3;
+
+		$$ = novo_no("exp", filhos, 3);
+````
+Para a subtração tanto quanto as operações comparativas e lógicas o raciocínio é análogo substituindo apenas o operador por exemplo:
+
+````
+      | exp GRE fator {
+	No** filhos = allocar_filhos(3);
+        filhos[0] = $1;
+        filhos[1] = novo_no(">", NULL, 0);
+        filhos[2] = $3;
+
+        $$ = novo_no("exp", filhos, 3);
+````
+
+A regra seguinte constrói um fator composto por um termo ou uma fator menor conectada com um termo por um token de MUL. Nessa produção, $1 e $3 se referem aos valores semânticos dos dois grupos de componentes, que são o primeiro e o terceiro símbolos no lado direito da regra. A multiplicação é armazenada em $$ para que se torne o valor semântico da expressão de multiplicação reconhecida pela regra.
+
+````
+ fator: termo
+    | fator MUL termo {
+        No** filhos = allocar_filhos(3);
+        filhos[0] = $1;
+        filhos[1] = novo_no("*", NULL, 0);
+        filhos[2] = $3;
+
+        $$ = novo_no("fator", filhos, 3);
+
+````
+
+Análogo a regra de multiplicação, porém especificado para divisão, temos:
+
+````
+    | fator DIV termo {
+        No** filhos = allocar_filhos(3);
+        filhos[0] = $1;
+        filhos[1] = novo_no("/", NULL, 0);
+        filhos[2] = $3;
+
+ 	$$ = novo_no("fator", filhos, 3);
+````
+
+E por fim,a regra abaixo irá somente substituir os termo por identificador, inteiro, float ou string, ou seja, chamamos a função novo_no com NULL no paramêtro de filhos e 0 para o número, para indicar que são nós terminais(folhas) e não possuem filhos.
+
+````
+termo: IDENTIFICADOR { $$ = novo_no($1, NULL, 0);}
+      | INTEIRO { $$ = novo_no($1, NULL, 0); }
+      | FLOAT { $$ = novo_no($1, NULL, 0); }
+      | STRING { $$ = novo_no($1, NULL, 0); }
+````
