@@ -170,3 +170,23 @@ No* novo_no(char* token, No** filhos, int num_filhos) {
    return no;
 }
 ````
+
+Essa função faz a impressão da árvore, imprimindo primeiro a raiz e seus filhos recursivamente.
+
+````
+void imprimir_arvore(No* raiz) {
+   if(raiz == NULL) { printf("***"); return; }
+    printf("[%s", raiz->token);
+    if (raiz->filhos != NULL)
+    {
+        
+	imprimir_arvore(raiz->filhos[0]);
+        imprimir_arvore(raiz->filhos[1]);
+        imprimir_arvore(raiz->filhos[2]);
+
+    }
+    
+    printf("]");
+
+}
+````
