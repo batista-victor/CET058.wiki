@@ -32,7 +32,7 @@ STRING               \"([^\\\"]|\\.)*\"
 IDENTIFICADOR        [_a-zA-Z][_a-zA-Z0-9]*  
 ...
 ````
-Abaixo temos um trecho do código onde gera os retornos dependendo dos "matchs" que houverem entre o arquivo de entrada(ou do teclado) com os tokens definidos.
+No código abaixo temos a seção de regras, onde na esquerda está os padrões previamente estabelecidos i.e. TIPO e na direita a ação caso aconteça um reconhecimento desse padrão, nesse caso um retorno.
 
 ````
 {TIPO}        	        {return TIPO;}
