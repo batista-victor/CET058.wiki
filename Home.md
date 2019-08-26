@@ -142,3 +142,31 @@ termo: IDENTIFICADOR { $$ = novo_no($1, NULL, 0);}
       | FLOAT { $$ = novo_no($1, NULL, 0); }
       | STRING { $$ = novo_no($1, NULL, 0); }
 ````
+## Árvore
+
+Alocação e liberação de nó e filhos
+````
+No* allocar_no() {
+    return (No*) malloc(sizeof(No));
+}
+
+No** allocar_filhos(int num_filhos) {
+    return (No**) malloc(num_filhos * sizeof(No*));
+}
+
+void liberar_no(void* no) {
+    free(no);
+}
+````
+
+Função para criação de novos nós, recebe como entrada o token, o nó filhos e a quantidade dos mesmo. Dependendo do token esse novo nó pode ser um nó-pai ou uma folha
+````
+No* novo_no(char* token, No** filhos, int num_filhos) {
+   No* no = allocar_no();
+   snprintf(no->token, 50, "%s", token);
+   no->filhos = filhos;
+   no->num_filhos = num_filhos;
+
+   return no;
+}
+````
