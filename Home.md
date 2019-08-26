@@ -33,6 +33,44 @@ Nome das variáveis devem começar com uma letra e conter apenas letras e dígit
           `fatorial := fatorial * contador`
       `FIMPARA`
 
+# Flex
+
+As definições no flex são feitas no formato de NOME DESCRIÇÃO, onde essa descrição pode ser uma palavra ou uma expressão regular.
+````
+TIPO		    "int"|"float"|"string"
+INTEIRO              [0-9]+
+FLOAT	             [0-9]+\.?[0-9]+
+STRING               \"([^\\\"]|\\.)*\"
+IDENTIFICADOR        [_a-zA-Z][_a-zA-Z0-9]*  
+...
+````
+Abaixo temos um trecho do código onde gera os retornos dependendo dos "matchs" que houverem entre o arquivo de entrada(ou do teclado) com os tokens definidos.
+
+````
+{TIPO}        	        {return TIPO;}
+{INTEIRO}        	{strncpy(yylval.simbolo, yytext, 50); return INTEIRO;}
+{FLOAT}        	        {strncpy(yylval.simbolo, yytext, 50); return FLOAT;}
+{STRING}        	{strncpy(yylval.simbolo, yytext, 50); return STRING;}
+{IDENTIFICADOR}         {strncpy(yylval.simbolo, yytext, 50); return IDENTIFICADOR;}
+"\*"        		{return MUL;}
+"/"         		{return DIV;}
+"\+"         		{return ADD;}
+"\-"         		{return SUB;}
+"\>"			{return GRE;}
+"\>="			{return GRET;}
+"\<"			{return LOW;}
+"\<="			{return LOWT;}
+"\=="			{return EQU;}
+"\||"			{return OR;}
+"\&&"			{return AND;}
+"\!"			{return NOT;}
+"\("         		{return APAR;}
+"\)"         		{return FPAR;}
+"\n"         		{return EOL;}
+
+%%
+````
+
 
 # Bison
 
