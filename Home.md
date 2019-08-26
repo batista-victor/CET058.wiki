@@ -20,18 +20,6 @@ Nome das variáveis devem começar com uma letra e conter apenas letras e dígit
 4. Atribuição
 > "="
 
-## Condicional  
-`    SE <expr bool> ENTÃO `
-    `<instruções caso TRUE>`
-    `SENÃO`
-    `<instruções caso FALSO>`
-    `FIM-SE`
-
-## Repetição
-
-`      PARA cont DE 1 ATE num FACA`
-          `fatorial := fatorial * contador`
-      `FIMPARA`
 
 # Flex
 
