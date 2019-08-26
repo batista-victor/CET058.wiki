@@ -78,6 +78,12 @@ resultado: componente
 ````
 Onde resultado é o símbolo não terminal que esta regra descreve e os componentes são vários símbolos terminais e não terminais que são reunidos por esta regra.
 
+As duas primeiras regras, que definem o símbolo calc, implementam um loop que lê uma expressão terminada por uma nova linha(EOL) e imprime seu valor. A definição de calc usa um idioma recursivo de duas regras comum para implementar uma sequência ou lista: a primeira regra está vazia e não corresponde a nada; o segundo adiciona um item à lista. A ação na segunda regra aciona a função imprimir_arvore em $ 2.
+
+````
+calc:
+    | calc exp EOL { imprimir_arvore($2); }
+````
 A regra abaixo constrói uma exp composta por um fator ou uma exp menor conectada com um fator por um token de adição. Nessa produção, $1 e $3 se referem aos valores semânticos dos dois grupos de componentes, que são o primeiro e o terceiro símbolos no lado direito da regra (filhos). A soma (nó criado) é armazenada em $$ para que se torne o valor semântico da expressão de adição reconhecida pela regra. 
 
 ````
